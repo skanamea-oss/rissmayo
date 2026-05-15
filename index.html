@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-vino: #800020;
+            --color-rosa: #FFC0CB;
+            --fuente-elegante: 'Great Vibes', cursive;
+        }
+
+        body {
+            background-color: var(--color-rosa);
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            /* Se permite el scroll vertical si el contenido es largo */
+            overflow-y: auto; 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Contenedor principal para centrar contenido pero permitir scroll */
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Lluvia de pétalos constante */
+        .petal {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .section {
+            display: none;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Animaciones de entrada */
+        .anim-entrada {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInReveal 1.5s ease forwards;
+        }
+
+        @keyframes fadeInReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: var(--fuente-elegante);
+            color: var(--color-vino);
+            font-size: clamp(70px, 15vw, 130px);
+            margin: 20px 0;
+        }
+
+        /* Carta Estilo Rectángulo Parado */
+        .carta {
+            background-color: #fff9f0;
+            width: 90%;
+            max-width: 400px;
+            padding: 50px 30px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 20px solid var(--color-vino);
+            text-align: left;
+            font-family: var(--fuente-elegante);
+            font-size: 36px;
+            color: #333;
+            line-height: 1.1;
+            margin: 30px auto;
+        }
+
+        p {
+            font-family: var(--fuente-elegante);
+            font-size: 45px;
+            color: #5a1a1a;
+            margin: 20px 0;
+        }
+
+        img {
+            width: 280px;
+            height: auto;
+            border: 12px solid white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+
+        .btn {
+            background-color: var(--color-vino);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 22px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(128, 0, 32, 0.4);
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        /* Botón Sección 3 */
+        .btn-corazon-seccion3 {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .icon-corazon {
+            font-size: 110px;
+            color: var(--color-vino);
+            animation: latido 1s infinite;
+            display: block;
+        }
+
+        .text-corazon {
+            font-family: var(--fuente-elegante);
+            font-size: 50px;
+            color: var(--color-vino);
+        }
+
+        /* --- PARTE FINAL: CORAZÓN GIGANTE --- */
+        .final-box {
+            position: relative;
+            transform: scale(3.5); /* Aumentado a 3.5 para que sea masivo */
+            margin: 150px 0; /* Espacio para que no choque al escalar */
+        }
+
+        .heart-svg {
+            font-size: 250px;
+            color: var(--color-vino);
+            filter: drop-shadow(0 0 15px rgba(128,0,32,0.5));
+        }
+
+        .heart-inner-text {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            font-family: var(--fuente-elegante);
+            color: white;
+            font-size: 20px; /* Tamaño ajustado para encajar en el mega corazón */
+            line-height: 0.9;
+            text-align: center;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="player" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="wrapper">
+        <!-- Sección 1 -->
+        <div class="section active" id="sec1">
+            <h1 class="anim-entrada">R y C</h1>
+            <img src="foto_principal.jpg" class="anim-entrada">
+            <p class="anim-entrada">¿Esto es un sueño o una realidad?</p>
+            <button class="btn anim-entrada" onclick="nav(1, 2)">Descúbrelo</button>
+        </div>
+
+        <!-- Sección 2 -->
+        <div class="section" id="sec2">
+            <h1 class="anim-entrada">1 año y 5 meses</h1>
+            <p class="anim-entrada">que rápido pasa el tiempo...</p>
+            <p class="anim-entrada">¿Como amo tanto a la Ri?</p>
+            <button class="btn anim-entrada" onclick="nav(2, 3)">¿Quieres saber?</button>
+        </div>
+
+        <!-- Sección 3 -->
+        <div class="section" id="sec3">
+            <div class="carta anim-entrada">
+                Eres tan hermosa como un Subaru WRX STI con su motor bóxer, que cuando lo escucho me hace emocionar igual como cuando escucho tu voz; se me acelera el corazón. Cada vez que veo tu hermoso rostro, mi mente y corazón se vuelven loquitos por ti, lo mismo que me pasa cuando veo un Subaru, pero ¿sabes qué tiene un Subaru que tú sí? Es que tú tienes los ojos más hermosos que he visto en este mundo, los que me enamoraron y me siguen enamorando cada día más, mi amor. Eres tan hermosa que tu belleza no tiene comparación. Me vuelves totalmente loco por ti, me tienes totalmente enamorado de ti porque eres la mujer más hermosa que han visto mis ojos, y quiero tenerte toda la vida, mi amor. Feliz 1 año y 5 meses, bb. Te adoro con todo mi corazón, muackkk.
+            </div>
+            <p class="anim-entrada">gracias mi amor por compartir tu vida y tiempo conmigo te adoro cada dia mas</p>
+            
+            <button class="btn-corazon-seccion3 anim-entrada" onclick="nav(3, 4)">
+                <span class="icon-corazon">❤️</span>
+                <span class="text-corazon">Riss?</span>
+            </button>
+        </div>
+
+        <!-- Sección 4 -->
+        <div class="section" id="sec4">
+            <h1 class="anim-entrada">¿Quien es Riss????</h1>
+            <button class="btn anim-entrada" style="font-size: 50px;" onclick="nav(4, 5)">➔</button>
+            <p class="anim-entrada">Mmmmm.....</p>
+        </div>
+
+        <!-- Sección 5 -->
+        <div class="section" id="sec5">
+            <div class="carta anim-entrada">
+                Que si mi Riss es especial, obviamente que es especial, pero más que especial es única e inigualable, porque ella es mi Riss, mi princesa hermosa, la que me hace feliz con solo escuchar su voz, la que me pone como loquito por su belleza, la que con su personalidad me enamora, con la que adoro pasar tiempo, la razón de ser en esta vida, el amor de mi vida. Ella es mi Riss, la mejor mujer del mundo. Te amo, mi niña hermosa.
+            </div>
+            <button class="btn anim-entrada" onclick="nav(5, 6)">Siguiente ...</button>
+        </div>
+
+        <!-- Sección 6 FINAL MEGA -->
+        <div class="section" id="sec6">
+            <div class="final-box anim-entrada">
+                <div class="heart-svg">❤</div>
+                <div class="heart-inner-text">
+                    feliz 1 año y 5 meses mi niña hermosa
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nav(act, sig) {
+            document.getElementById('player').play().catch(e => {});
+            document.getElementById('sec' + act).classList.remove('active');
+            document.getElementById('sec' + sig).classList.add('active');
+            // Al cambiar de sección, volvemos arriba de la página
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function spawnPetal() {
+            const p = document.createElement('div');
+            const items = ['🌸', '🌹', '❤️', '💖', '✨'];
+            p.innerHTML = items[Math.floor(Math.random() * items.length)];
+            p.classList.add('petal');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = Math.random() * 20 + 25 + 'px';
+            p.style.animationDuration = Math.random() * 3 + 4 + 's';
+            p.style.opacity = Math.random();
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 7000);
+        }
+        setInterval(spawnPetal, 250);
+    </script>
+</body>
+</html>
